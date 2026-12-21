@@ -19,6 +19,9 @@ public class ResourceService {
                 .GET()
                 .build();
         HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new java.io.IOException("Resource service returned HTTP " + response.statusCode());
+        }
         ResourceDTO dto = new ResourceDTO(response.body());
         return dto.getFile();
     }
@@ -34,9 +37,4 @@ public class ResourceService {
     public byte[] countdownAPI(String file) throws URISyntaxException, IOException, InterruptedException {
         return API("sounds/", file);
     }
-
-    public byte[] whooshAPI(String file) throws URISyntaxException, IOException, InterruptedException {
-        return API("sounds/", file);
-    }
 }
-

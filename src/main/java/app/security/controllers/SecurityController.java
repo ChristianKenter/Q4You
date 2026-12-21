@@ -57,10 +57,8 @@ public class SecurityController implements ISecurityController {
                     .put("clientName", client.getClientName())
                     .put("role", client.getClientRole())
             );
-
         } catch (ValidationException | IllegalArgumentException e) {
             ctx.status(HttpStatus.BAD_REQUEST).json(response.put("msg", e.getMessage()));
-
         } catch (Exception e) {
             logger.error("Registration failed", e);
             ctx.status(HttpStatus.INTERNAL_SERVER_ERROR).json(response.put("msg", "Registration failed"));
@@ -89,10 +87,8 @@ public class SecurityController implements ISecurityController {
                     .put("clientName", client.getClientName())
                     .put("role", client.getClientRole())
             );
-
         } catch (ValidationException | IllegalArgumentException e) {
             ctx.status(HttpStatus.UNAUTHORIZED).json(response.put("msg", "Invalid username or password"));
-
         } catch (Exception e) {
             logger.error("Login failed", e);
             ctx.status(HttpStatus.INTERNAL_SERVER_ERROR).json(response.put("msg", "Login failed"));
@@ -165,10 +161,8 @@ public class SecurityController implements ISecurityController {
 
         if (allowed.contains(Roles.PREMIUM.name())) {
             permitted = clientRoles.contains(Roles.PREMIUM.name());
-
         } else if (allowed.contains(Roles.STANDARD.name())) {
             permitted = clientRoles.contains(Roles.STANDARD.name()) || clientRoles.contains(Roles.PREMIUM.name());
-
         } else {
             permitted = false;
         }
@@ -202,7 +196,6 @@ public class SecurityController implements ISecurityController {
 
             return tokenSecurity.createToken(clientToken, issuer, expireTime, secret
             );
-
         } catch (Exception e) {
             logger.error("Could not create token", e);
             throw new ApiException(500, "Could not create token");
@@ -216,7 +209,6 @@ public class SecurityController implements ISecurityController {
             if (tokenSecurity.tokenIsValid(token, secret) && tokenSecurity.tokenNotExpired(token)) {
                 return tokenSecurity.getUserWithRolesFromToken(token);
             }
-
         } catch (Exception e) {
             logger.warn("Token verification failed: {}", e.getMessage());
         }

@@ -7,5 +7,4 @@ public interface IController {
     void read(Context ctx);
     void update(Context ctx);
     void delete(Context ctx);
-
 }

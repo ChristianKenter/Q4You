@@ -41,8 +41,8 @@ public class SecurityDAO implements ISecurityDAO {
 
     @Override
     public Client createUser(String username, String password) {
-        if (username == null || !username.trim().matches("[A-Za-z0-9_.-]{3,50}")) {
-            throw new ValidationException("Username must be 3-50 characters and contain only " + "letters, numbers, dots, underscores or hyphens");
+        if (username == null || !username.trim().matches("[A-Za-z0-9_.-]{3,18}")) {
+            throw new ValidationException("Username must be 3-18 characters and contain only " + "letters, numbers, dots, underscores or hyphens");
         }
 
         if (password == null || password.length() < 8) {
@@ -72,7 +72,6 @@ public class SecurityDAO implements ISecurityDAO {
                 tx.commit();
 
                 return client;
-
             } catch (RuntimeException e) {
                 if (tx.isActive()) {
                     tx.rollback();

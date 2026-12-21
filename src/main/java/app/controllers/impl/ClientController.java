@@ -58,7 +58,6 @@ public class ClientController implements IController {
 
             ctx.header("Set-Cookie", "auth=" + token + "; Max-Age=3600" + "; Path=/" + "; HttpOnly" + "; SameSite=Strict");
             ctx.render("clientpage.html");
-
         } catch (IllegalArgumentException e) {
             ctx.status(400);
         }
@@ -67,9 +66,6 @@ public class ClientController implements IController {
     public void logout(Context ctx) {
         ctx.req().getSession().invalidate();
         ctx.redirect("/auth/login");
-    }
-
-    public void saveVideo() {
     }
 
     @Override

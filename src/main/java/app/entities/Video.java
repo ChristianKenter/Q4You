@@ -21,6 +21,16 @@ public class Video {
     @Column(name = "created_at", nullable = false)
     LocalDateTime createdAt;
 
+    @Column(name = "title", length = 150)
+    private String title;
+    @Column(name = "mp4", columnDefinition = "bytea")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private byte[] mp4;
+
+    @Column(name = "saved")
+    private Boolean saved;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id", nullable = false)
     @ToString.Exclude
@@ -31,5 +41,7 @@ public class Video {
         this.topic = topic;
         this.createdBy = createdBy;
         this.createdAt = LocalDateTime.now();
+        this.title = topic;
+        this.saved = false;
     }
 }

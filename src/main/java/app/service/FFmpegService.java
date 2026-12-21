@@ -21,6 +21,9 @@ public class FFmpegService {
                 .POST(HttpRequest.BodyPublishers.ofByteArray(json))
                 .build();
         HttpResponse<byte[]> response = client.send(httpRequest, HttpResponse.BodyHandlers.ofByteArray());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new java.io.IOException("FFmpeg service returned HTTP " + response.statusCode());
+        }
         ResourceDTO dto = new ResourceDTO(response.body());
         return dto.getFile();
     }

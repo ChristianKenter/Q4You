@@ -220,3 +220,6 @@ $RECYCLE.BIN/
 
 src/main/resources/config.properties
 .env
+*.bak
+*.bak.*
+.run/

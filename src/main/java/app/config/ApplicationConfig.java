@@ -20,7 +20,4 @@ public class ApplicationConfig {
         app.start(port);
         return app;
     }
-
 }
-
-

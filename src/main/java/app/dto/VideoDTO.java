@@ -1,13 +1,21 @@
 package app.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 public class VideoDTO {
-
-    byte[] mp4;
+    private int videoId;
+    private String topic;
+    private String title;
+    private String createdAt;
+    public VideoDTO(int videoId, String topic, String title, LocalDateTime createdAt) {
+        this.videoId = videoId;
+        this.topic = topic;
+        this.title = title == null ? topic : title;
+        this.createdAt = createdAt.toString();
+    }
 }

@@ -11,6 +11,5 @@ final class EntityRegistry {
     static void registerEntities(Configuration configuration) {
         configuration.addAnnotatedClass(Client.class);
         configuration.addAnnotatedClass(Video.class);
-        // TODO: Add more entities here...
     }
 }

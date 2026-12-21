@@ -24,8 +24,6 @@ public final class HibernateConfig {
 
     private static Properties buildProps() {
         Properties props = HibernateBaseProperties.createBase();
-
-        // Teaching-friendly default
         props.put("hibernate.hbm2ddl.auto", "update");
 
         if (System.getenv("DEPLOYED") != null) {

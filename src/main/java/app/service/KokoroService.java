@@ -23,6 +23,9 @@ public class KokoroService {
                 .POST(HttpRequest.BodyPublishers.ofString(json))
                 .build();
         HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new java.io.IOException("Kokoro service returned HTTP " + response.statusCode());
+        }
         KokoroDTO dto = new KokoroDTO(response.body());
 
         return dto.getWav();

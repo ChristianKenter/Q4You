@@ -4,7 +4,6 @@ import app.config.HibernateConfig;
 import app.entities.Client;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.NoResultException;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class ClientDAO {
@@ -23,7 +22,6 @@ public class ClientDAO {
                 return client;
             }
             return null;
-
         } finally {
             em.close();
         }
@@ -64,18 +62,13 @@ public class ClientDAO {
             em.getTransaction().commit();
 
             return client;
-
         } catch (RuntimeException e) {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
             }
             throw e;
-
         } finally {
             em.close();
         }
-    }
-
-    public void saveVideo() {
     }
 }

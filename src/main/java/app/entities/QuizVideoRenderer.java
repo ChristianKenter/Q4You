@@ -4,7 +4,6 @@ import app.dto.OllamaDTO;
 import app.service.FFmpegService;
 import java.util.List;
 
-
 public final class QuizVideoRenderer {
 
     public static byte[] render(byte[] backgroundImage, byte[] questionAudio, byte[] countdownAudio, byte[] answerAudio, byte[] backgroundMusic, OllamaDTO caption) throws Exception {
@@ -31,6 +30,4 @@ public final class QuizVideoRenderer {
         FFmpegService service = new FFmpegService();
         return service.ffmpegAPI(request);
     }
-
-
 }

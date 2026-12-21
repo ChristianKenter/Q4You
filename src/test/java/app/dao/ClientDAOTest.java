@@ -30,7 +30,6 @@ class ClientDAOTest {
             em.getTransaction().begin();
             em.createQuery("DELETE FROM Client c WHERE c.clientName = :name").setParameter("name", clientName).executeUpdate();
             em.getTransaction().commit();
-
         } finally {
             if (em.getTransaction().isActive()) {
                 em.getTransaction().rollback();
