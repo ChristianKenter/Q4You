@@ -43,11 +43,10 @@ public class OllamaService {
         String topicPrompt = prompt.split("\\n", 2)[0];
 
         String structuredPrompt = topicPrompt +
-            " Return a JSON object with question, A, B, C, D and correct." +
-            " A through D contain four distinct answer options." +
-            " Exactly one option must be factually correct." +
-            " The correct field must contain its letter only." +
-            " End the question with a question mark.";
+            " Return only JSON containing question, A, B, C, D and correct." +
+            " Keep the question and answers short." +
+            " Use four distinct options and exactly one correct answer." +
+            " The correct field must be A, B, C or D.";
 
         HttpClient client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
@@ -60,7 +59,7 @@ public class OllamaService {
                 "prompt", structuredPrompt,
                 "stream", false,
                 "format", schema,
-                "options", Map.of("temperature", 0.3)
+                "options", Map.of("temperature", 0.3, "num_predict", 256)
             ));
 
             HttpRequest request = HttpRequest.newBuilder()
